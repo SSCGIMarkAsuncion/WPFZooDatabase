@@ -5,8 +5,91 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfDatabase"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="MainWindow" Height="350" Width="575">
+    <Border Padding="10">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-    </Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Column="0" Grid.Row="0" Margin="5">
+                <Label Content="Zoo" />
+                <ListBox
+                        MinHeight="100"
+                        SelectionChanged="LiZoo_SelectionChanged"
+                        x:Name="LiZoo" SelectionMode="Single"
+                        ItemsSource="{Binding Path=Zoos}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Path=Location}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <Button Click="OnDeleteZoo" x:Name="BtnDeleteZoo" Margin="0 2" VerticalContentAlignment="Bottom" Content="Delete Zoo"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Grid.Row="0" Margin="5">
+                <Label Content="Associated Animals" />
+                <ListBox
+                    MinHeight="100"
+                    x:Name="LiAnimalsInZoo" SelectionMode="Single" >
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Path=Name}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <Button Click="OnDeleteAnimalFromZoo" x:Name="BtnRemoveAnimal" Margin="0 2" VerticalContentAlignment="Bottom" Content="Remove Animal"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Grid.RowSpan="2" Grid.Row="0" Margin="5">
+                <Button Click="OnAddAnimalTooZoo" x:Name="BtnAddToZoo" Margin="0 2" Content="Add to Zoo" />
+                <Label Content="Animals" />
+                <ListBox
+                    MinHeight="100"
+                    x:Name="LiAnimals" SelectionMode="Single"
+                    ItemsSource="{Binding Path=Animals}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Path=Name}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <Button Click="OnDeleteAnimal" x:Name="BtnDeleteAnimal" Margin="0 2" VerticalContentAlignment="Bottom" Content="Delete Animal"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="2">
+                <TextBox x:Name="InpData" Padding="5" Margin="2"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Button Click="OnAddZoo" x:Name="BtnAddZoo" Margin="2" Grid.Column="0" Grid.Row="0" Content="Add Zoo"/>
+                    <Button Click="OnAddAnimal" x:Name="BtnAnimal" Margin="2" Grid.Column="1" Grid.Row="0"  Content="Add Animal"/>
+
+                    <Button Click="OnUpdateZoo" x:Name="BtnUpdateZoo" Margin="2" Grid.Column="0" Grid.Row="1" Content="Update Zoo"/>
+                    <Button Click="OnUpdateAnimal" x:Name="BtnUpdateAnimal" Margin="2" Grid.Column="1" Grid.Row="1" Content="Update Animal"/>
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </Border>
 </Window>

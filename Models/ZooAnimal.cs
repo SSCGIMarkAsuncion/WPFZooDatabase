@@ -14,5 +14,13 @@ namespace WpfDatabase.Models
         public string AnimalId { get; set; }
         public virtual Zoo Zoo { get; set; }
         public virtual Animal Animal { get; set; }
+
+        public ZooAnimal() { }
+        public ZooAnimal(string zooId, string animalId)
+        {
+            Id = Guid.NewGuid().ToString();
+            ZooId = zooId;
+            AnimalId = animalId;
+        }
     }
 }
